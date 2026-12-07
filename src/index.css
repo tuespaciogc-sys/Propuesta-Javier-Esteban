@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Century Gothic", "Questrial", "Poppins", -apple-system, sans-serif;
+  --font-geometric: "Montserrat", "Poppins", sans-serif;
+
+  --color-paper: #FAFAFA;
+  --color-ink: #141414;
+  --color-crimson: #9E1B24;
+  --color-gold: #B6955A;
+  --color-gold-light: #D4B883;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 3.5rem;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-sans);
+}
+
+.font-geo {
+  font-family: var(--font-geometric);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Smooth minimalist button microinteraction baseline */
+[data-gsap-btn] {
+  will-change: transform;
+}
+
+/* Subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.3);
+}
+
+/* Print / PDF Export: Clean landscape page per chapter with all scroll-reveals forced visible */
+@page {
+  size: landscape;
+  margin: 0;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  /* Guarantee full visibility in PDF for all GSAP scroll-animated elements */
+  .web-slide-section,
+  .web-slide-section * {
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .web-slide-section {
+    min-height: 100vh !important;
+    height: auto !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .web-slide-section:last-of-type {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+}
