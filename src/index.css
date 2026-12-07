@@ -2,7 +2,7 @@
 
 @theme {
   --font-display: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: "Century Gothic", "Questrial", "Poppins", -apple-system, sans-serif;
+  --font-sans: "Century Gothic", "Plus Jakarta Sans", "Poppins", -apple-system, sans-serif;
   --font-geometric: "Montserrat", "Poppins", sans-serif;
 
   --color-paper: #FAFAFA;
@@ -15,6 +15,7 @@
 @layer base {
   html {
     scroll-padding-top: 3.5rem;
+    -webkit-text-size-adjust: 100%;
   }
 
   html.lenis,
@@ -41,6 +42,10 @@
     margin: 0;
     padding: 0;
     font-family: var(--font-sans);
+    font-weight: 500;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
@@ -65,8 +70,10 @@
   text-wrap: balance;
 }
 
-/* Smooth minimalist button microinteraction baseline */
-[data-gsap-btn] {
+/* Smooth minimalist button & heading animation baseline */
+[data-gsap-btn],
+[data-gsap-magnetic],
+[data-gsap-parallax] {
   will-change: transform;
 }
 
@@ -81,7 +88,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(128, 128, 128, 0.3);
+  background: rgba(128, 128, 128, 0.35);
 }
 
 /* Print / PDF Export: Clean landscape page per chapter with all scroll-reveals forced visible */
@@ -117,6 +124,7 @@
   .web-slide-section * {
     opacity: 1 !important;
     transform: none !important;
+    clip-path: none !important;
     stroke-dashoffset: 0 !important;
     transition: none !important;
     animation: none !important;

@@ -28,7 +28,7 @@ export interface AnatomyCallout {
   title: string;
   reason: string;
   side: 'left' | 'right';
-  labelY: number; // Y coordinate in 740x470 diagram space
+  labelY: number; // Y coordinate in 740x450 diagram space
   elbowX: number; // X bend coordinate
   targetX: number; // X target on centered logo
   targetY: number; // Y target on centered logo
@@ -44,7 +44,6 @@ export interface ProposalData {
   theme: 'light' | 'dark';
   isRecommended?: boolean;
   summary: string;
-  whyItWorks: string;
   approach: string;
   variants: LogoVariant[];
   darkAssetKey: LogoAssetKey;
@@ -53,14 +52,26 @@ export interface ProposalData {
   matrix: {
     visualFocus: string;
     scalability: string;
-    versatility: string;
     personality: string;
+    score: number;
   };
 }
 
 export const RECOMMENDED_PROPOSAL_ID: ProposalData['id'] = 'p4';
 
 export const WHATSAPP_NUMBER = '529932081074';
+
+export const TUESPACIO_LINKS = {
+  website: 'https://agenciatuespacio.com',
+  websiteLabel: 'agenciatuespacio.com',
+  whatsapp: `https://wa.me/${WHATSAPP_NUMBER}`,
+  facebook: 'https://www.facebook.com/tuespaciogc',
+  instagram: 'https://www.instagram.com/tuespaciomedios_/',
+  tiktok: 'https://www.tiktok.com/@tuespaci0',
+  email: 'tuespaciogc@gmail.com',
+  phoneDisplay: '993 208 1074',
+  address: '130 Cerrada Gil y Sáenz, Villahermosa, Tab. 86000',
+} as const;
 
 export function getWhatsAppProposalUrl(proposal: ProposalData): string {
   const message = `Hola, soy Esteban y elijo la ${proposal.shortCode}: ${proposal.title} (${proposal.subtitle}).`;
@@ -111,86 +122,73 @@ export const SLIDES_META: SlideMeta[] = [
   { index: 10, id: 'cierre', code: '10', title: 'Siguientes Pasos y Cierre', shortTitle: 'Cierre', theme: 'light' },
 ];
 
-export const DIAGNOSTIC_EVOLUTION = [
-  { label: 'Legibilidad en microescala', before: 32, target: 95 },
-  { label: 'Versatilidad sin datos de contacto', before: 24, target: 98 },
-  { label: 'Jerarquía del nombre propio', before: 38, target: 96 },
-  { label: 'Balance cabello y maquillaje', before: 40, target: 92 },
-];
-
-export const PROPOSAL_VISUAL_PROFILE: Record<
-  ProposalData['id'],
-  { scalability: number; versatility: number; differentiation: number; personalBrand: number }
-> = {
-  p1: { scalability: 88, versatility: 76, differentiation: 78, personalBrand: 74 },
-  p2: { scalability: 96, versatility: 95, differentiation: 86, personalBrand: 88 },
-  p3: { scalability: 68, versatility: 72, differentiation: 84, personalBrand: 78 },
-  p4: { scalability: 90, versatility: 94, differentiation: 96, personalBrand: 98 },
-};
-
 export const PRICING_ITEMS = [
   {
     code: '01',
-    concept: 'Desarrollo creativo de 4 propuestas de identidad',
-    description:
-      'Diagnóstico del logotipo anterior, exploración conceptual de 4 rutas gráficas diferenciadas, variantes cromáticas y presentación ejecutiva con mockups.',
-    deliverables: '4 rutas conceptuales · 9 variantes cromáticas · Mockups de aplicación',
+    concept: 'Desarrollo de 4 propuestas de identidad',
+    deliverables: 'Diagnóstico · 4 rutas gráficas · Variantes de color · Mockups',
     amount: '$1,000',
+    numericAmount: 1000,
     currency: 'MXN',
   },
   {
     code: '02',
-    concept: 'Elección y entrega final de logotipo seleccionado',
-    description:
-      'Refinamiento final de la propuesta elegida y exportación del paquete maestro listo para uso digital, web e impresión profesional.',
-    deliverables: 'SVG para web · Vectorizado (editable) · PNG transparente · JPG alta resolución',
+    concept: 'Elección y entrega final del logotipo',
+    deliverables: 'SVG para web · Vectorizado editable · PNG transparente · JPG',
     amount: '$1,000',
+    numericAmount: 1000,
     currency: 'MXN',
   },
 ];
 
-export const AGENCY_METRICS = [
-  { value: '148 mil', label: 'Seguidores en TikTok' },
-  { value: '6.1M', label: 'Me gusta en TikTok' },
-  { value: '132 mil', label: 'Seguidores en Facebook' },
-  { value: '+170', label: 'Episodios de podcast' },
-  { value: '+70', label: 'Marcas atendidas' },
+export interface AgencyMetric {
+  value: string;
+  countTo: number;
+  prefix?: string;
+  suffix?: string;
+  decimals?: number;
+  label: string;
+}
+
+export const AGENCY_METRICS: AgencyMetric[] = [
+  { value: '148 mil', countTo: 148, suffix: ' mil', label: 'Seguidores en TikTok' },
+  { value: '6.1M', countTo: 6.1, suffix: 'M', decimals: 1, label: 'Me gusta en TikTok' },
+  { value: '132 mil', countTo: 132, suffix: ' mil', label: 'Seguidores en Facebook' },
+  { value: '+170', countTo: 170, prefix: '+', label: 'Episodios de podcast' },
+  { value: '+70', countTo: 70, prefix: '+', label: 'Marcas atendidas' },
 ];
 
 export const PREVIOUS_LOGO_STRENGTHS = [
   {
     title: 'Paleta aspiracional',
-    detail: 'El negro y dorado proyectan elegancia y un servicio cuidado.',
+    detail: 'Negro y dorado proyectan elegancia y cuidado.',
   },
   {
     title: 'Monograma JE',
-    detail: 'Las iniciales son una base sólida y fácil de recordar para una marca personal.',
+    detail: 'Iniciales memorables para una marca personal.',
   },
   {
     title: 'Claridad del giro',
-    detail: 'Las tijeras y el subtítulo comunican el rubro de inmediato.',
+    detail: 'Tijeras y subtítulo comunican el rubro al instante.',
   },
 ];
 
 export const PREVIOUS_LOGO_OPPORTUNITIES = [
   {
     title: 'Saturación y contraste',
-    detail:
-      'El efecto de triple sombra en «JE» y las tijeras oscuras al fondo restan legibilidad en tamaños pequeños, redes sociales o bordados.',
+    detail: 'La triple sombra y las tijeras oscuras pierden lectura en tamaño pequeño.',
   },
   {
     title: 'Contacto integrado',
-    detail:
-      'Incluir teléfono (9371691016), WhatsApp y Facebook lo vuelve más una tarjeta que un logotipo versátil.',
+    detail: 'Teléfono, WhatsApp y Facebook lo vuelven tarjeta y no un logotipo versátil.',
   },
   {
     title: 'Jerarquía tipográfica',
-    detail:
-      'El nombre «Javier Esteban» queda secundario y el subtítulo «Hairstyle & make up» tiene trazos muy finos e inconsistencia en mayúsculas.',
+    detail: '«Javier Esteban» queda secundario y el subtítulo es muy fino e inconsistente.',
   },
   {
     title: 'Enfoque parcial',
-    detail: 'El ícono solo representa cabello, dejando fuera el maquillaje.',
+    detail: 'Solo muestra cabello y deja fuera el maquillaje.',
   },
 ];
 
@@ -203,17 +201,14 @@ export const PROPOSALS: ProposalData[] = [
     title: 'Precisión Moderna',
     subtitle: 'Monograma JE + Tijeras',
     theme: 'light',
-    summary:
-      'Monograma minimalista de línea continua que integra «J» y «E» divididas en diagonal por unas tijeras estilizadas.',
-    whyItWorks:
-      'Comunica el oficio de forma inmediata sin saturar. La versión dorada eleva la percepción hacia un segmento nocturno y premium.',
-    approach: 'Directo, técnico y contemporáneo',
+    summary: 'Monograma geométrico de línea continua con tijeras integradas en el eje diagonal.',
+    approach: 'Directo · Técnico · Contemporáneo',
     darkAssetKey: 'p1_dorado',
     lightAssetKey: 'p1_negro',
     variants: [
       {
         id: 'p1_blanco',
-        label: 'Blanco sobre negro',
+        label: 'Blanco',
         shortLabel: 'Blanco',
         stageBg: '#141414',
         swatchColor: '#FFFFFF',
@@ -223,7 +218,7 @@ export const PROPOSALS: ProposalData[] = [
       },
       {
         id: 'p1_dorado',
-        label: 'Dorado sobre negro',
+        label: 'Dorado',
         shortLabel: 'Dorado',
         stageBg: '#141414',
         swatchColor: '#C9A86A',
@@ -233,7 +228,7 @@ export const PROPOSALS: ProposalData[] = [
       },
       {
         id: 'p1_negro',
-        label: 'Negro sobre blanco',
+        label: 'Negro',
         shortLabel: 'Negro',
         stageBg: '#FFFFFF',
         swatchColor: '#141414',
@@ -246,7 +241,7 @@ export const PROPOSALS: ProposalData[] = [
       {
         id: 'p1-je',
         title: 'Iniciales J · E limpias',
-        reason: 'Conserva el reconocimiento original sin sombras pesadas.',
+        reason: 'Mantiene reconocimiento sin sombras.',
         side: 'left',
         labelY: 118,
         elbowX: 256,
@@ -256,7 +251,7 @@ export const PROPOSALS: ProposalData[] = [
       {
         id: 'p1-scissors',
         title: 'Tijeras en diagonal',
-        reason: 'Integra el oficio en el eje central sin competir al fondo.',
+        reason: 'Oficio integrado al eje central.',
         side: 'right',
         labelY: 118,
         elbowX: 486,
@@ -266,7 +261,7 @@ export const PROPOSALS: ProposalData[] = [
       {
         id: 'p1-line',
         title: 'Trazo monolineal',
-        reason: 'Asegura nitidez en bordado, espejo y avatar reducido.',
+        reason: 'Nítido en bordado y avatar.',
         side: 'left',
         labelY: 300,
         elbowX: 252,
@@ -276,7 +271,7 @@ export const PROPOSALS: ProposalData[] = [
       {
         id: 'p1-sub',
         title: 'Subtítulo con aire',
-        reason: 'Sans-serif de tracking amplio que corrige la lectura.',
+        reason: 'Lectura clara en miniatura.',
         side: 'right',
         labelY: 344,
         elbowX: 500,
@@ -285,10 +280,10 @@ export const PROPOSALS: ProposalData[] = [
       },
     ],
     matrix: {
-      visualFocus: 'Monograma geométrico + tijeras integradas',
-      scalability: 'Alta · Compacto en bordado y avatar',
-      versatility: 'Media-Alta · Anclado al estilismo',
-      personality: 'Técnico, limpio y contemporáneo',
+      visualFocus: 'Monograma + tijeras',
+      scalability: 'Alta en bordado y avatar',
+      personality: 'Técnico y contemporáneo',
+      score: 82,
     },
   },
   {
@@ -299,17 +294,14 @@ export const PROPOSALS: ProposalData[] = [
     title: 'Lujo Editorial',
     subtitle: 'Monograma JE Tipográfico',
     theme: 'dark',
-    summary:
-      'Monograma tipográfico de alto contraste donde la «J» y la «E» se entrelazan con cortes limpios, acompañado del nombre completo.',
-    whyItWorks:
-      'Evoca casas de moda y alta costura sin depender de íconos literales, permitiendo escalar a productos o academia.',
-    approach: 'Sofisticado, atemporal y de alto valor percibido',
+    summary: 'Monograma entrelazado de alta costura que prescinde de íconos literales.',
+    approach: 'Sofisticado · Atemporal · Premium',
     darkAssetKey: 'p2_azul',
     lightAssetKey: 'p2_negro',
     variants: [
       {
         id: 'p2_azul',
-        label: 'Azul / plateado sobre negro',
+        label: 'Plata Azul',
         shortLabel: 'Plata Azul',
         stageBg: '#141414',
         swatchColor: '#DCE6EC',
@@ -319,7 +311,7 @@ export const PROPOSALS: ProposalData[] = [
       },
       {
         id: 'p2_negro',
-        label: 'Negro sobre blanco',
+        label: 'Negro',
         shortLabel: 'Negro',
         stageBg: '#FFFFFF',
         swatchColor: '#1F1815',
@@ -332,7 +324,7 @@ export const PROPOSALS: ProposalData[] = [
       {
         id: 'p2-interlock',
         title: 'Entrelazado J · E',
-        reason: 'Une ambas iniciales con corte limpio de casa de moda.',
+        reason: 'Corte limpio de casa de moda.',
         side: 'left',
         labelY: 118,
         elbowX: 256,
@@ -342,7 +334,7 @@ export const PROPOSALS: ProposalData[] = [
       {
         id: 'p2-contrast',
         title: 'Sin íconos literales',
-        reason: 'Proyecta lujo atemporal y abre puerta a futuras líneas.',
+        reason: 'Escala a productos o academia.',
         side: 'right',
         labelY: 146,
         elbowX: 486,
@@ -352,7 +344,7 @@ export const PROPOSALS: ProposalData[] = [
       {
         id: 'p2-name',
         title: 'Nombre protagónico',
-        reason: 'Rescata «Javier Esteban» como eje principal de la marca.',
+        reason: '«Javier Esteban» al frente.',
         side: 'left',
         labelY: 312,
         elbowX: 236,
@@ -361,8 +353,8 @@ export const PROPOSALS: ProposalData[] = [
       },
       {
         id: 'p2-sub',
-        title: 'Jerarquía en dos tiempos',
-        reason: 'Diferencia nombre y especialidad con máxima elegancia.',
+        title: 'Jerarquía limpia',
+        reason: 'Balance nombre y especialidad.',
         side: 'right',
         labelY: 354,
         elbowX: 500,
@@ -371,10 +363,10 @@ export const PROPOSALS: ProposalData[] = [
       },
     ],
     matrix: {
-      visualFocus: 'Monograma tipográfico sin íconos literales',
-      scalability: 'Muy Alta · Impecable en microescala',
-      versatility: 'Máxima · Escala a productos o academia',
-      personality: 'Alta costura, sobrio y atemporal',
+      visualFocus: 'Monograma tipográfico',
+      scalability: 'Muy alta en microescala',
+      personality: 'Alta costura y sobrio',
+      score: 91,
     },
   },
   {
@@ -385,17 +377,14 @@ export const PROPOSALS: ProposalData[] = [
     title: 'Esencia Artística',
     subtitle: 'Brocha, Cabello e Iniciales JE',
     theme: 'light',
-    summary:
-      'Ilustración lineal orgánica que fusiona una brocha de maquillaje con mechones de cabello en movimiento junto a las iniciales «JE».',
-    whyItWorks:
-      'Es la única ruta que integra visualmente ambas especialidades en el isotipo, transmitiendo movimiento y cercanía artística.',
-    approach: 'Expresivo, artístico y descriptivo',
+    summary: 'Ilustración lineal que fusiona brocha de maquillaje, cabello en movimiento y «JE».',
+    approach: 'Expresivo · Artístico · Descriptivo',
     darkAssetKey: 'p3_blanco',
     lightAssetKey: 'p3_negro',
     variants: [
       {
         id: 'p3_negro',
-        label: 'Negro sobre blanco',
+        label: 'Negro',
         shortLabel: 'Negro',
         stageBg: '#FFFFFF',
         swatchColor: '#141414',
@@ -405,7 +394,7 @@ export const PROPOSALS: ProposalData[] = [
       },
       {
         id: 'p3_blanco',
-        label: 'Blanco sobre negro',
+        label: 'Blanco',
         shortLabel: 'Blanco',
         stageBg: '#141414',
         swatchColor: '#FFFFFF',
@@ -418,7 +407,7 @@ export const PROPOSALS: ProposalData[] = [
       {
         id: 'p3-hair',
         title: 'Trazos de cabello',
-        reason: 'Aportan fluidez, volumen y movimiento orgánico.',
+        reason: 'Fluidez y volumen orgánico.',
         side: 'left',
         labelY: 118,
         elbowX: 244,
@@ -427,8 +416,8 @@ export const PROPOSALS: ProposalData[] = [
       },
       {
         id: 'p3-je',
-        title: 'Iniciales JE de apoyo',
-        reason: 'Equilibran el peso ilustrativo con firma directa.',
+        title: 'Iniciales JE',
+        reason: 'Equilibran la ilustración.',
         side: 'right',
         labelY: 132,
         elbowX: 486,
@@ -438,7 +427,7 @@ export const PROPOSALS: ProposalData[] = [
       {
         id: 'p3-brush',
         title: 'Brocha integrada',
-        reason: 'Resuelve la omisión previa sumando maquillaje al símbolo.',
+        reason: 'Suma maquillaje al símbolo.',
         side: 'left',
         labelY: 300,
         elbowX: 266,
@@ -447,8 +436,8 @@ export const PROPOSALS: ProposalData[] = [
       },
       {
         id: 'p3-name',
-        title: 'Nombre en escala clara',
-        reason: 'Consolida la lectura completa en redes y papelería.',
+        title: 'Nombre legible',
+        reason: 'Lectura clara en redes.',
         side: 'right',
         labelY: 334,
         elbowX: 500,
@@ -457,10 +446,10 @@ export const PROPOSALS: ProposalData[] = [
       },
     ],
     matrix: {
-      visualFocus: 'Ilustración dual (cabello + brocha + JE)',
-      scalability: 'Media · Brilla en formatos medianos',
-      versatility: 'Media · Comunica ambos servicios al instante',
-      personality: 'Creativo, fluido y expresivo',
+      visualFocus: 'Cabello + brocha + JE',
+      scalability: 'Media · Ideal en formatos medianos',
+      personality: 'Creativo y fluido',
+      score: 76,
     },
   },
   {
@@ -472,17 +461,14 @@ export const PROPOSALS: ProposalData[] = [
     subtitle: 'Caligrafía + Arco',
     theme: 'dark',
     isRecommended: true,
-    summary:
-      'Logotipo basado en firma manuscrita fluida de «Javier Esteban», enmarcada por un arco superior y una base rectangular minimalista.',
-    whyItWorks:
-      'Eleva el nombre propio a un sello personal irrepetible. El arco evoca un espejo de tocador y la intimidad de un atelier boutique.',
-    approach: 'Personal, boutique y memorable',
+    summary: 'Firma manuscrita de «Javier Esteban» contenida en un arco arquitectónico de tocador.',
+    approach: 'Personal · Boutique · Memorable',
     darkAssetKey: 'p4_blanco',
     lightAssetKey: 'p4_negro',
     variants: [
       {
         id: 'p4_blanco',
-        label: 'Blanco sobre negro',
+        label: 'Blanco',
         shortLabel: 'Blanco',
         stageBg: '#141414',
         swatchColor: '#FFFFFF',
@@ -492,7 +478,7 @@ export const PROPOSALS: ProposalData[] = [
       },
       {
         id: 'p4_negro',
-        label: 'Negro sobre blanco',
+        label: 'Negro',
         shortLabel: 'Negro',
         stageBg: '#FFFFFF',
         swatchColor: '#141414',
@@ -504,8 +490,8 @@ export const PROPOSALS: ProposalData[] = [
     anatomy: [
       {
         id: 'p4-arch',
-        title: 'Arco superior minimalista',
-        reason: 'Evoca el espejo de tocador y la arquitectura de un atelier.',
+        title: 'Arco minimalista',
+        reason: 'Evoca espejo de estudio boutique.',
         side: 'right',
         labelY: 112,
         elbowX: 486,
@@ -514,8 +500,8 @@ export const PROPOSALS: ProposalData[] = [
       },
       {
         id: 'p4-script',
-        title: 'Firma manuscrita fluida',
-        reason: 'Convierte el nombre en un sello de autor cercano y único.',
+        title: 'Firma manuscrita',
+        reason: 'Sello personal irrepetible.',
         side: 'left',
         labelY: 152,
         elbowX: 234,
@@ -524,8 +510,8 @@ export const PROPOSALS: ProposalData[] = [
       },
       {
         id: 'p4-base',
-        title: 'Base geométrica abierta',
-        reason: 'Equilibra el trazo caligráfico y ordena la composición.',
+        title: 'Base abierta',
+        reason: 'Ordena y equilibra el trazo.',
         side: 'left',
         labelY: 326,
         elbowX: 248,
@@ -534,8 +520,8 @@ export const PROPOSALS: ProposalData[] = [
       },
       {
         id: 'p4-sub',
-        title: 'Subtítulo uniforme',
-        reason: 'Mayúsculas limpias en sans-serif que garantizan legibilidad.',
+        title: 'Subtítulo limpio',
+        reason: 'Mayúsculas claras en cualquier escala.',
         side: 'right',
         labelY: 348,
         elbowX: 492,
@@ -544,10 +530,10 @@ export const PROPOSALS: ProposalData[] = [
       },
     ],
     matrix: {
-      visualFocus: 'Firma de autor + arco arquitectónico',
-      scalability: 'Alta · Sello limpio en espejo, foto y tarjeta',
-      versatility: 'Muy Alta · Marca personal sin límites de giro',
-      personality: 'Boutique, íntimo y de firma propia',
+      visualFocus: 'Firma de autor + arco',
+      scalability: 'Alta · Espejo, tarjeta y foto',
+      personality: 'Boutique y de firma propia',
+      score: 96,
     },
   },
 ];
@@ -555,38 +541,35 @@ export const PROPOSALS: ProposalData[] = [
 export const RECOMMENDATION_REASONS = [
   {
     num: '01',
-    title: 'Marca personal irrepetible',
-    detail:
-      'En belleza de alto nivel, las clientas buscan al artista por su nombre. Convertir «Javier Esteban» en una firma de autor genera un vínculo directo imposible de copiar.',
+    title: 'Marca personal única',
+    detail: 'Convierte «Javier Esteban» en un sello propio imposible de imitar.',
   },
   {
     num: '02',
-    title: 'Abarca cabello, maquillaje y futuro',
-    detail:
-      'Sin limitarse a tijeras ni brochas, el arco sugiere un espejo de estudio y permite expandir a cursos, productos o nuevo espacio sin cambiar de identidad.',
+    title: 'Cabello, maquillaje y futuro',
+    detail: 'El arco sugiere un estudio boutique sin limitarse a un solo ícono.',
   },
   {
     num: '03',
-    title: 'Equilibrio entre calidez y orden',
-    detail:
-      'La estructura geométrica contiene la fluidez manuscrita, logrando una presencia limpia en espejos, papelería negra y fotografía editorial.',
+    title: 'Calidez con orden',
+    detail: 'Brilla igual en espejo, papelería negra y fotografía editorial.',
   },
 ];
 
 export const NEXT_STEPS = [
   {
     step: '01',
-    title: 'Selección de ruta',
-    detail: 'Confirmación de la propuesta elegida y ajustes puntuales si se requieren.',
+    title: 'Elección',
+    detail: 'Confirmas tu propuesta favorita por WhatsApp.',
   },
   {
     step: '02',
-    title: 'Refinamiento final',
-    detail: 'Ajustes ópticos de trazo, paleta oficial y pruebas de reducción.',
+    title: 'Ajuste final',
+    detail: 'Afinamos trazos ópticos y pruebas de reducción.',
   },
   {
     step: '03',
-    title: 'Entrega de Brand Kit',
-    detail: 'Archivos vectoriales maestros (AI, SVG, PDF, PNG) en versiones positiva y negativa.',
+    title: 'Entrega total',
+    detail: 'Recibes SVG web, vector editable, PNG y JPG.',
   },
 ];
